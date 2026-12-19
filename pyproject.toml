@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-roofline-probe"
+version = "0.1.0"
+description = "Empirical GPU memory bandwidth and compute roofline self-check with dark-mode chart export"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "SiliconProbe Lab", email = "fanmo2004@outlook.com"}]
+keywords = ["gpu", "cuda", "roofline", "benchmark", "pytorch"]
+
+[project.scripts]
+gpu-roofline-probe = "gpu_roofline_probe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
