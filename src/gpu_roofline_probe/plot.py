@@ -89,9 +89,9 @@ def render_roofline_chart(report: RooflineReport, out_path: Path) -> Path:
                 peaks_by_dtype[kp.dtype] = kp
 
     callouts = {
-        "fp16": (0.28, 1.55, cyan),
-        "bf16": (0.36, 0.56, emerald),
-        "fp32": (0.42, 0.50, rose),
+        "fp16": (0.24, 1.55, cyan),
+        "bf16": (0.22, 0.44, emerald),
+        "fp32": (0.32, 0.45, rose),
     }
     for dt_key, (x_mul, y_mul, col) in callouts.items():
         kp = peaks_by_dtype.get(dt_key)
