@@ -39,17 +39,18 @@ def render_roofline_chart(report: RooflineReport, out_path: Path) -> Path:
     ridge_fp16 = report.peak_fp16_tflops * 1000.0 / max(1.0, report.sustained_bw_gbps)
     ax.axvline(ridge_fp16, color=cyan, lw=1.0, ls=":", alpha=0.65)
     ax.text(
-        ridge_fp16 * 1.12,
-        report.peak_fp16_tflops * 0.14,
+        ridge_fp16 * 0.88,
+        report.peak_fp16_tflops * 0.08,
         f"FP16 Ridge\n{ridge_fp16:.0f} FLOP/B",
         color=cyan,
-        fontsize=9,
+        fontsize=9.2,
         fontweight="bold",
+        ha="right",
     )
 
     color_map = {"fp16": cyan, "bf16": emerald, "fp32": rose}
     seen_labels: set[str] = set()
-    for idx, kp in enumerate(report.kernels):
+    for kp in report.kernels:
         c = color_map.get(kp.dtype, text_col)
         lbl = f"Measured {kp.dtype.upper()}" if kp.dtype not in seen_labels else None
         seen_labels.add(kp.dtype)
@@ -57,23 +58,57 @@ def render_roofline_chart(report: RooflineReport, out_path: Path) -> Path:
             [kp.arithmetic_intensity],
             [max(kp.achieved_tflops, 0.02)],
             color=c,
-            s=72,
+            s=76,
             zorder=5,
             edgecolors="#0b0f17",
             linewidths=1.1,
             label=lbl,
         )
-        offset_y = 1.24 if idx % 2 == 0 else 0.72
+
+    bw_peak = max(
+        (k for k in report.kernels if k.arithmetic_intensity < 1.0),
+        key=lambda k: k.achieved_gbps,
+        default=None,
+    )
+    if bw_peak is not None:
         ax.annotate(
-            f"{kp.name}\n({kp.achieved_tflops:.2f} TF)" if kp.achieved_tflops >= 1.0 else f"{kp.name}\n({kp.achieved_gbps:.0f} GB/s)",
-            xy=(kp.arithmetic_intensity, max(kp.achieved_tflops, 0.02)),
-            xytext=(kp.arithmetic_intensity * 1.08, max(kp.achieved_tflops, 0.02) * offset_y),
+            f"{bw_peak.name}\n{bw_peak.achieved_gbps:.1f} GB/s",
+            xy=(bw_peak.arithmetic_intensity, max(bw_peak.achieved_tflops, 0.02)),
+            xytext=(bw_peak.arithmetic_intensity * 2.1, max(bw_peak.achieved_tflops, 0.02) * 0.72),
             color=text_col,
-            fontsize=7.8,
+            fontsize=8.8,
+            fontweight="bold",
+            arrowprops={"arrowstyle": "->", "color": muted, "lw": 1.1},
         )
 
-    ax.set_xlim(0.08, 2500)
-    top_y = max(report.peak_fp16_tflops, report.peak_fp32_tflops, 10.0) * 1.8
+    peaks_by_dtype: dict[str, object] = {}
+    for kp in report.kernels:
+        if kp.arithmetic_intensity >= 1.0:
+            prev = peaks_by_dtype.get(kp.dtype)
+            if prev is None or kp.achieved_tflops > prev.achieved_tflops:
+                peaks_by_dtype[kp.dtype] = kp
+
+    callouts = {
+        "fp16": (0.28, 1.55, cyan),
+        "bf16": (0.36, 0.56, emerald),
+        "fp32": (0.42, 0.50, rose),
+    }
+    for dt_key, (x_mul, y_mul, col) in callouts.items():
+        kp = peaks_by_dtype.get(dt_key)
+        if kp is None:
+            continue
+        ax.annotate(
+            f"{dt_key.upper()} Peak ({kp.name})\n{kp.achieved_tflops:.1f} TFLOPS",
+            xy=(kp.arithmetic_intensity, kp.achieved_tflops),
+            xytext=(kp.arithmetic_intensity * x_mul, kp.achieved_tflops * y_mul),
+            color=col,
+            fontsize=8.8,
+            fontweight="bold",
+            arrowprops={"arrowstyle": "->", "color": col, "lw": 1.1},
+        )
+
+    ax.set_xlim(0.08, 3200)
+    top_y = max(report.peak_fp16_tflops, report.peak_fp32_tflops, 10.0) * 2.4
     ax.set_ylim(0.02, top_y)
     ax.grid(True, which="both", color=grid_col, lw=0.7, alpha=0.8)
     ax.tick_params(colors=muted, labelsize=9.5)
