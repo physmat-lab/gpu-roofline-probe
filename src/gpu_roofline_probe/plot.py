@@ -129,7 +129,7 @@ def render_roofline_chart(report: RooflineReport, out_path: Path) -> Path:
     fig.text(
         0.985,
         0.015,
-        "SiliconProbe Lab · gpu-roofline-probe (MIT)",
+        "PhysMat Lab · gpu-roofline-probe (MIT)",
         ha="right",
         color="#64748b",
         fontsize=8.5,
