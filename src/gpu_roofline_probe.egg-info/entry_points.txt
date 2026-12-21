@@ -1,0 +1,2 @@
+[console_scripts]
+gpu-roofline-probe = gpu_roofline_probe.cli:main

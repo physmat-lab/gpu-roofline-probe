@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+src/gpu_roofline_probe/__init__.py
+src/gpu_roofline_probe/bench.py
+src/gpu_roofline_probe/cli.py
+src/gpu_roofline_probe/plot.py
+src/gpu_roofline_probe.egg-info/PKG-INFO
+src/gpu_roofline_probe.egg-info/SOURCES.txt
+src/gpu_roofline_probe.egg-info/dependency_links.txt
+src/gpu_roofline_probe.egg-info/entry_points.txt
+src/gpu_roofline_probe.egg-info/top_level.txt
+tests/test_probe.py

@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: gpu-roofline-probe
+Version: 0.1.1
+Summary: Empirical GPU memory bandwidth and compute roofline self-check with dark-mode chart export
+Author-email: PhysMat Lab <hello@physmatlab.com>
+License: MIT
+Project-URL: Homepage, https://physmatlab.com/gpu/
+Project-URL: Repository, https://github.com/physmat-lab/gpu-roofline-probe
+Keywords: gpu,cuda,roofline,benchmark,pytorch
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# gpu-roofline-probe
+
+Measure your GPU's **real sustained VRAM bandwidth** and **FP32 / BF16 / FP16 compute ceilings** in seconds, and export a publication-ready dark-mode Roofline chart + Markdown table.
+
+## Why?
+
+Marketing specs rarely match real-world PyTorch/CUDA ceilings—especially on laptop GPUs, power-limited cards, and quantized inference workloads. Knowing your real **Ridge Point (FLOP/Byte)** immediately tells you whether a kernel is memory-bound or compute-bound.
+
+## Quick Start
+
+```bash
+pip install -e .
+gpu-roofline-probe --out results/
+```
+
+For CI or CPU-only preview:
+
+```bash
+gpu-roofline-probe --mock --out results/
+```
+
+## Outputs
+
+- `results/roofline_report.md` — Markdown benchmark table ready for GitHub / blog posts
+- `results/roofline_report.json` — Structured telemetry data
+- `results/roofline_chart.png` — Dark-mode log-log Roofline diagram
+
+## Live Showcase & Licensing
+
+- **Empirical Lab Portal & 4K Benchmarks**: https://physmatlab.com/
+- **Commercial Licensing & Custom GPU / Optics / AI Optimization**: `licensing@physmatlab.com`
+
+## License
+
+MIT — PhysMat Lab (`hello@physmatlab.com`)

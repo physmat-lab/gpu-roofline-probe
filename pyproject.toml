@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gpu-roofline-probe"
-version = "0.1.0"
+version = "0.1.1"
 description = "Empirical GPU memory bandwidth and compute roofline self-check with dark-mode chart export"
 readme = "README.md"
 license = {text = "MIT"}
