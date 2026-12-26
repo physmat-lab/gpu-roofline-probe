@@ -9,7 +9,7 @@ Marketing specs rarely match real-world PyTorch/CUDA ceilings—especially on la
 ## Quick Start
 
 ```bash
-pip install -e .
+pip install gpu-roofline-probe
 gpu-roofline-probe --out results/
 ```
 
@@ -25,18 +25,13 @@ gpu-roofline-probe --mock --out results/
 - `results/roofline_report.json` — Structured telemetry data
 - `results/roofline_chart.png` — Dark-mode log-log Roofline diagram
 
-## Live Showcase & Licensing
+## Cloud GPU ROI Calculator, Remote MCP &amp; 5-Day Fleet Audits
 
-- **Empirical Lab Portal & 4K Benchmarks**: https://physmatlab.com/
-- **Commercial Licensing & Custom GPU / Optics / AI Optimization**: `licensing@physmatlab.com`
+- **Instant Browser Roofline Tool &amp; 1-Click MCP**: https://physmatlab.com/mcp.html
+- **Interactive GPU Fleet Savings Calculator**: https://physmatlab.com/pricing.html#sec-roi
+- **Scalar Interactive API Docs**: https://physmatlab.com/docs.html
+- **5-Day Production GPU Roofline Audit ($3,500 · 100% Credited) &amp; 1-Week CUDA Sprint ($1,500)**: https://physmatlab.com/enterprise.html (`licensing@physmatlab.com`)
 
 ## License
 
 MIT — PhysMat Lab (`hello@physmatlab.com`)
----
-
-## Hosted Zero-Login MCP, Base Mainnet x402 & Pro / Enterprise Suite
-
-- **Connect Instant Remote MCP (Zero Login Free Tier)**: `https://api.physmatlab.com/mcp` — [Live Browser Sandbox & .mcp.json Setup](https://physmatlab.com/mcp.html?utm_source=github&utm_medium=readme&utm_campaign=gpu-roofline-probe)
-- **Official Base Mainnet x402 Signal & Tool Manifest**: [`https://api.physmatlab.com/.well-known/x402.json`](https://api.physmatlab.com/.well-known/x402.json) (PayAI gasless EIP-3009 USDC, `.05–.25/call` + 5 free live samples at [`/qed/v1/sample/tomo`](https://api.physmatlab.com/qed/v1/sample/tomo))
-- **Pro & Commercial Licensing**: [RatchetGuard Pro ($39/mo) · 4K PBR+SSS Studio Pack ($19–) · 5-Day GPU Roofline Audit ($3,500)](https://physmatlab.com/pricing.html?utm_source=github&utm_medium=readme&utm_campaign=gpu-roofline-probe) · [Enterprise NDA & Custom Pipelines](https://physmatlab.com/enterprise.html?utm_source=github&utm_medium=readme&utm_campaign=gpu-roofline-probe)
